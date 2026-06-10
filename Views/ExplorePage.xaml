@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="CityExplore.Views.ExplorePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:CityExplore.Models"
+    BackgroundColor="{StaticResource AppBackground}"
+    Title="{Binding Title}">
+
+    <Grid Padding="20"
+          RowDefinitions="Auto,Auto,Auto,Auto,*"
+          RowSpacing="14">
+
+        <!-- Header -->
+        <VerticalStackLayout Grid.Row="0"
+                             HorizontalOptions="Center"
+                             Spacing="4"
+                             Margin="0,8,0,4">
+            <Label Text="CityExplorer"
+                   FontSize="30"
+                   FontAttributes="Bold"
+                   HorizontalTextAlignment="Center"
+                   TextColor="{StaticResource TextDark}" />
+
+            <Label Text="{Binding Subtitle}"
+                   FontSize="14"
+                   HorizontalTextAlignment="Center"
+                   TextColor="{StaticResource TextMuted}" />
+        </VerticalStackLayout>
+
+        <!-- Categories -->
+        <HorizontalStackLayout Grid.Row="1"
+                               HorizontalOptions="Center"
+                               Spacing="12"
+                               BindableLayout.ItemsSource="{Binding Categories}">
+            <BindableLayout.ItemTemplate>
+                <DataTemplate x:DataType="models:Category">
+                    <Button Text="{Binding DisplayTitle}"
+                            Padding="18,10"
+                            FontSize="14"
+                            BackgroundColor="White"
+                            TextColor="{StaticResource TextDark}"
+                            BorderColor="#DDE8E3"
+                            BorderWidth="1"
+                            CornerRadius="22"
+                            Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.SelectCategoryCommand}"
+                            CommandParameter="{Binding .}" />
+                </DataTemplate>
+            </BindableLayout.ItemTemplate>
+        </HorizontalStackLayout>
+
+        <Grid Grid.Row="2"
+              WidthRequest="620"
+              HeightRequest="450"
+              HorizontalOptions="Center"
+              VerticalOptions="Start">
+
+            <CarouselView ItemsSource="{Binding Places}"
+                          IndicatorView="placesIndicator"
+                          HorizontalOptions="Fill"
+                          VerticalOptions="Fill"
+                          PeekAreaInsets="0"
+                          Loop="False">
+
+                <CarouselView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Place">
+
+                        <Grid Padding="18">
+
+                            <Border Padding="0"
+                                    BackgroundColor="White"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 30">
+
+                                <Border.Shadow>
+                                    <Shadow Brush="#33444D"
+                                            Opacity="0.18"
+                                            Radius="20"
+                                            Offset="0,10" />
+                                </Border.Shadow>
+
+                                <Grid RowDefinitions="220,*">
+
+                                    <Image Grid.Row="0"
+                                           Source="{Binding ImageName}"
+                                           Aspect="AspectFill"
+                                           HeightRequest="220" />
+
+                                    <Grid Grid.Row="1"
+                                          Padding="22,18"
+                                          RowDefinitions="Auto,Auto,Auto,*,Auto"
+                                          RowSpacing="8">
+
+                                        <Label Grid.Row="0"
+                                               Text="{Binding Name}"
+                                               FontSize="23"
+                                               FontAttributes="Bold"
+                                               TextColor="{StaticResource TextDark}"
+                                               LineBreakMode="TailTruncation" />
+
+                                        <Label Grid.Row="1"
+                                               Text="{Binding ShortDescription}"
+                                               FontSize="14"
+                                               TextColor="{StaticResource TextMuted}"
+                                               LineBreakMode="WordWrap"
+                                               MaxLines="2" />
+
+                                        <Border Grid.Row="2"
+                                                Padding="10,5"
+                                                HorizontalOptions="Start"
+                                                BackgroundColor="{StaticResource SoftGreen}"
+                                                StrokeThickness="0"
+                                                StrokeShape="RoundRectangle 18">
+                                            <Label Text="{Binding CategoryDisplay}"
+                                                   FontSize="13"
+                                                   TextColor="{StaticResource Primary}" />
+                                        </Border>
+
+                                        <Label Grid.Row="4"
+                                               Text="{Binding HintText}"
+                                               FontSize="12"
+                                               TextColor="{StaticResource Accent}"
+                                               Margin="0,6,0,0" />
+                                    </Grid>
+
+                                    <Grid.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ShowPlaceCommand}"
+                                            CommandParameter="{Binding .}" />
+                                    </Grid.GestureRecognizers>
+                                </Grid>
+                            </Border>
+                        </Grid>
+
+                    </DataTemplate>
+                </CarouselView.ItemTemplate>
+            </CarouselView>
+        </Grid>
+
+        <IndicatorView Grid.Row="3"
+                       x:Name="placesIndicator"
+                       HorizontalOptions="Center"
+                       Margin="0,-6,0,0"
+                       IndicatorColor="#D5DDD9"
+                       SelectedIndicatorColor="{StaticResource Primary}" />
+
+    </Grid>
+</ContentPage>

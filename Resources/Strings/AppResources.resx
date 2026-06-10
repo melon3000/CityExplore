@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppTitle" xml:space="preserve"><value>CityExplorer</value></data>
+  <data name="ExploreTitle" xml:space="preserve"><value>Avasta</value></data>
+  <data name="ExploreSubtitle" xml:space="preserve"><value>Avasta Tallinna kõige põnevamaid kohti kategooriate kaupa.</value></data>
+  <data name="FavoritesTitle" xml:space="preserve"><value>Minu lemmikud</value></data>
+  <data name="FavoritesSubtitle" xml:space="preserve"><value>Sinu salvestatud Tallinna kohad</value></data>
+  <data name="SettingsTitle" xml:space="preserve"><value>Seaded</value></data>
+  <data name="SettingsSubtitle" xml:space="preserve"><value>Vali keel ja kohanda rakendust.</value></data>
+  <data name="AddToFavorites" xml:space="preserve"><value>Lisa lemmikutesse</value></data>
+  <data name="ShowDetails" xml:space="preserve"><value>Näita detaile</value></data>
+  <data name="Remove" xml:space="preserve"><value>Eemalda</value></data>
+  <data name="Language" xml:space="preserve"><value>Keel</value></data>
+  <data name="NoFavorites" xml:space="preserve"><value>Sul pole veel lemmikuid</value></data>
+  <data name="NoFavoritesHint" xml:space="preserve"><value>Puuduta avastamise lehel kaarti ja lisa koht lemmikutesse.</value></data>
+  <data name="AlreadyFavorite" xml:space="preserve"><value>See koht on juba lemmikutes</value></data>
+  <data name="AddedToFavorites" xml:space="preserve"><value>Lisatud lemmikutesse</value></data>
+  <data name="Error" xml:space="preserve"><value>Viga</value></data>
+  <data name="ErrorMessage" xml:space="preserve"><value>Toimingut ei saanud lõpetada. Proovi uuesti.</value></data>
+  <data name="Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="History" xml:space="preserve"><value>Ajalugu</value></data>
+  <data name="Parks" xml:space="preserve"><value>Pargid</value></data>
+  <data name="Food" xml:space="preserve"><value>Toit</value></data>
+  <data name="CultureCategory" xml:space="preserve"><value>Kultuur</value></data>
+  <data name="Sea" xml:space="preserve"><value>Meri</value></data>
+  <data name="SelectLanguage" xml:space="preserve"><value>Vali rakenduse keel</value></data>
+  <data name="LanguageSaved" xml:space="preserve"><value>Valitud keel salvestatakse automaatselt ja taastatakse pärast taaskäivitust.</value></data>
+  <data name="CardHint" xml:space="preserve"><value>Puuduta kaarti • Detailid • Lisa lemmikutesse</value></data>
+</root>

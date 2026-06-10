@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="CityExplore.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewModels="clr-namespace:CityExplore.ViewModels"
+    x:Name="settingsPage"
+    BackgroundColor="{StaticResource AppBackground}"
+    Title="{Binding Title}">
+
+    <Grid Padding="18,16" RowDefinitions="Auto,*" RowSpacing="16">
+        <VerticalStackLayout Grid.Row="0" Spacing="3" MaximumWidthRequest="620" HorizontalOptions="Center">
+            <Label Text="{Binding Title}" Style="{StaticResource PageTitleLabel}" />
+            <Label Text="{Binding SettingsSubtitle}" Style="{StaticResource SubtitleLabel}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Padding="22"
+                BackgroundColor="White"
+                StrokeThickness="0"
+                MaximumWidthRequest="620"
+                VerticalOptions="Start"
+                HorizontalOptions="Center">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="28" />
+            </Border.StrokeShape>
+            <Border.Shadow>
+                <Shadow Brush="#33444D" Opacity="0.12" Radius="16" Offset="0,6" />
+            </Border.Shadow>
+
+            <VerticalStackLayout Spacing="14">
+                <Label Text="{Binding LanguageText}" FontSize="19" FontAttributes="Bold" />
+                <Label Text="{Binding SelectLanguageText}" FontSize="13" TextColor="{StaticResource TextMuted}" />
+
+                <CollectionView ItemsSource="{Binding Languages}" SelectionMode="None" HeightRequest="150">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="viewModels:LanguageOption">
+                            <Button Text="{Binding Name}"
+                                    Margin="0,0,0,8"
+                                    BackgroundColor="{StaticResource CardSoft}"
+                                    TextColor="{StaticResource TextDark}"
+                                    Command="{Binding Source={x:Reference settingsPage}, Path=BindingContext.ChangeLanguageCommand}"
+                                    CommandParameter="{Binding .}">
+                                <Button.Triggers>
+                                    <DataTrigger TargetType="Button" Binding="{Binding IsSelected}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
+                                        <Setter Property="TextColor" Value="White" />
+                                    </DataTrigger>
+                                </Button.Triggers>
+                            </Button>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <Label Text="{Binding LanguageSavedText}" FontSize="13" TextColor="{StaticResource TextMuted}" />
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentPage>

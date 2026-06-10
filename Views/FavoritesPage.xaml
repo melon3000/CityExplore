@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="CityExplore.Views.FavoritesPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:CityExplore.Models"
+    x:Name="favoritesPage"
+    BackgroundColor="{StaticResource AppBackground}"
+    Title="{Binding Title}">
+
+    <Grid Padding="18,16" RowDefinitions="Auto,*" RowSpacing="16">
+        <VerticalStackLayout Grid.Row="0" Spacing="3" MaximumWidthRequest="620" HorizontalOptions="Center">
+            <Label Text="{Binding Title}" Style="{StaticResource PageTitleLabel}" />
+            <Label Text="{Binding FavoritesSubtitle}" Style="{StaticResource SubtitleLabel}" />
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Favorites}"
+                        MaximumWidthRequest="720"
+                        HorizontalOptions="Center"
+                        SelectionMode="None">
+            <CollectionView.EmptyView>
+                <Border Padding="26"
+                        Margin="0,28,0,0"
+                        BackgroundColor="White"
+                        StrokeThickness="0">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="28" />
+                    </Border.StrokeShape>
+                    <Border.Shadow>
+                        <Shadow Brush="#33444D" Opacity="0.12" Radius="14" Offset="0,6" />
+                    </Border.Shadow>
+                    <VerticalStackLayout Spacing="8" HorizontalOptions="Center" VerticalOptions="Center">
+                        <Label Text="♡" FontSize="52" HorizontalTextAlignment="Center" TextColor="{StaticResource Primary}" />
+                        <Label Text="{Binding Source={x:Reference favoritesPage}, Path=BindingContext.EmptyText}"
+                               FontSize="18" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding Source={x:Reference favoritesPage}, Path=BindingContext.EmptyHintText}"
+                               FontSize="13" TextColor="{StaticResource TextMuted}" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Place">
+                    <Border Margin="0,0,0,12" Padding="16" BackgroundColor="White" StrokeThickness="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="24" />
+                        </Border.StrokeShape>
+                        <Border.Shadow>
+                            <Shadow Brush="#33444D" Opacity="0.10" Radius="12" Offset="0,5" />
+                        </Border.Shadow>
+
+                        <Grid ColumnDefinitions="82,*,Auto" ColumnSpacing="14" RowDefinitions="Auto,Auto,Auto">
+                            <Border Grid.RowSpan="3" WidthRequest="82" HeightRequest="82" StrokeThickness="0">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="18" />
+                                </Border.StrokeShape>
+                                <Image Source="{Binding ImageName}" Aspect="AspectFill" />
+                            </Border>
+
+                            <Label Grid.Column="1" Text="{Binding Name}" FontSize="18" FontAttributes="Bold" />
+                            <Label Grid.Column="1" Grid.Row="1" Text="{Binding ShortDescription}" FontSize="13" TextColor="{StaticResource TextMuted}" LineBreakMode="TailTruncation" />
+                            <Label Grid.Column="1" Grid.Row="2" Text="{Binding CategoryDisplay}" FontSize="13" TextColor="{StaticResource Primary}" />
+
+                            <Button Grid.Column="2" Grid.RowSpan="3"
+                                    Text="{Binding Source={x:Reference favoritesPage}, Path=BindingContext.RemoveText}"
+                                    BackgroundColor="{StaticResource DangerSoft}"
+                                    TextColor="{StaticResource Danger}"
+                                    CornerRadius="18"
+                                    Padding="14,8"
+                                    VerticalOptions="Center"
+                                    Command="{Binding Source={x:Reference favoritesPage}, Path=BindingContext.DeleteFavoriteCommand}"
+                                    CommandParameter="{Binding .}" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

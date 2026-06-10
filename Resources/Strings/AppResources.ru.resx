@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppTitle" xml:space="preserve"><value>CityExplorer</value></data>
+  <data name="ExploreTitle" xml:space="preserve"><value>Исследовать</value></data>
+  <data name="ExploreSubtitle" xml:space="preserve"><value>Открывайте лучшие места Таллинна по категориям.</value></data>
+  <data name="FavoritesTitle" xml:space="preserve"><value>Избранное</value></data>
+  <data name="FavoritesSubtitle" xml:space="preserve"><value>Ваши сохранённые места Таллинна</value></data>
+  <data name="SettingsTitle" xml:space="preserve"><value>Настройки</value></data>
+  <data name="SettingsSubtitle" xml:space="preserve"><value>Выберите язык и настройте приложение.</value></data>
+  <data name="AddToFavorites" xml:space="preserve"><value>Добавить в избранное</value></data>
+  <data name="ShowDetails" xml:space="preserve"><value>Показать детали</value></data>
+  <data name="Remove" xml:space="preserve"><value>Удалить</value></data>
+  <data name="Language" xml:space="preserve"><value>Язык</value></data>
+  <data name="NoFavorites" xml:space="preserve"><value>Пока нет избранных мест</value></data>
+  <data name="NoFavoritesHint" xml:space="preserve"><value>Нажмите на карточку во вкладке «Исследовать» и добавьте место в избранное.</value></data>
+  <data name="AlreadyFavorite" xml:space="preserve"><value>Это место уже в избранном</value></data>
+  <data name="AddedToFavorites" xml:space="preserve"><value>Добавлено в избранное</value></data>
+  <data name="Error" xml:space="preserve"><value>Ошибка</value></data>
+  <data name="ErrorMessage" xml:space="preserve"><value>Не удалось выполнить действие. Попробуйте ещё раз.</value></data>
+  <data name="Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="History" xml:space="preserve"><value>История</value></data>
+  <data name="Parks" xml:space="preserve"><value>Парки</value></data>
+  <data name="Food" xml:space="preserve"><value>Еда</value></data>
+  <data name="CultureCategory" xml:space="preserve"><value>Культура</value></data>
+  <data name="Sea" xml:space="preserve"><value>Море</value></data>
+  <data name="SelectLanguage" xml:space="preserve"><value>Выберите язык приложения</value></data>
+  <data name="LanguageSaved" xml:space="preserve"><value>Выбранный язык сохраняется автоматически и восстанавливается после перезапуска.</value></data>
+  <data name="CardHint" xml:space="preserve"><value>Нажмите карточку • Детали • Добавить в избранное</value></data>
+</root>
